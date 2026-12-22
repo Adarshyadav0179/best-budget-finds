@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Best Budget Finds | Curated Deals</title>
+  <title>PocketFinds India | Best Budget Deals</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -11,15 +11,14 @@
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #38bdf8;
-      --accent-dark: #0284c7;
       --border: #334155;
       --badge: #22c55e;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body { background: var(--bg); color: var(--text); min-height: 100vh; padding: 20px 16px 48px; }
     .container { max-width: 680px; margin: 0 auto; }
-    header { text-align: center; margin-bottom: 20px; }
-    header h1 { font-size: 1.65rem; font-weight: 700; margin-bottom: 6px; }
+    header { text-align: center; margin-bottom: 16px; }
+    header h1 { font-size: 1.7rem; font-weight: 700; margin-bottom: 6px; }
     header p { color: var(--muted); font-size: 0.92rem; }
     .disclosure {
       background: rgba(56, 189, 248, 0.08);
@@ -112,17 +111,16 @@
 <body>
   <div class="container">
     <header>
-      <h1>Top Budget Finds</h1>
-      <p>Type product number (e.g. #01) from our Shorts & Pins</p>
+      <h1>PocketFinds India</h1>
+      <p>Search product number (e.g. #01) from our Shorts & Pins</p>
     </header>
 
     <div class="disclosure">
       Disclosure: As an Amazon Associate, I earn from qualifying purchases at no extra cost to you.
     </div>
 
-    <!-- Replace with your real Telegram channel link -->
     <a href="https://t.me/pocketfinds_in" target="_blank" rel="noopener noreferrer" class="tg-btn">
-      Join Daily Deals on Telegram
+      Join @pocketfinds_in on Telegram
     </a>
 
     <input type="text" id="searchInput" class="search-box" placeholder="Search by #number or product name..." />
@@ -130,8 +128,8 @@
     <div class="filters" id="filters">
       <button class="filter-btn active" data-cat="All">All</button>
       <button class="filter-btn" data-cat="Tech">Tech</button>
+      <button class="filter-btn" data-cat="Fashion">Fashion</button>
       <button class="filter-btn" data-cat="Desk Gear">Desk Gear</button>
-      <button class="filter-btn" data-cat="Watches">Watches</button>
       <button class="filter-btn" data-cat="Home">Home</button>
     </div>
 
@@ -143,47 +141,46 @@
   </div>
 
   <script>
-    // Yahan apne real Amazon Associates links add karo
     const PRODUCTS = [
       {
         id: "01",
-        title: "Rechargeable LED Study Desk Lamp",
-        desc: "3 brightness modes, eye-care light for hostel/study desk",
-        price: "Under ₹599",
-        category: "Desk Gear",
-        url: "https://amzn.to/YOUR_LINK_01"
+        title: "Portronics Clean G 20-in-1 Cleaning Kit",
+        desc: "All-in-one cleaner for laptop, phone, keyboard & earbuds (4.3★)",
+        price: "₹579",
+        category: "Tech",
+        url: "https://amzn.to/3W1sX4z"
       },
       {
         id: "02",
-        title: "Foldable Aluminum Laptop Stand",
-        desc: "Lightweight, sturdy, reduces neck pain during coding",
-        price: "Under ₹499",
-        category: "Desk Gear",
-        url: "https://amzn.to/YOUR_LINK_02"
+        title: "Bacca Bucci Men's Running Shoes",
+        desc: "Lightweight lace-up sports shoes for college & gym (4.0★)",
+        price: "₹949",
+        category: "Fashion",
+        url: "https://amzn.to/4B3vtXw"
       },
       {
         id: "03",
-        title: "Braided 65W Fast Charging Cable",
-        desc: "Durable USB-C cable for phone & power bank",
-        price: "Under ₹299",
+        title: "GOBOULT Mustang Torq Wireless Earbuds",
+        desc: "Sporty gaming & music earbuds with 16,100+ reviews (4.0★)",
+        price: "₹1,799",
         category: "Tech",
-        url: "https://amzn.to/YOUR_LINK_03"
+        url: "https://amzn.to/4Ba175X"
       },
       {
         id: "04",
-        title: "Minimal Analog Watch (Water Resistant)",
-        desc: "Clean daily wear look for college & casual outfits",
-        price: "Under ₹999",
-        category: "Watches",
-        url: "https://amzn.to/YOUR_LINK_04"
+        title: "boAt Rockerz RGB LED Wireless Headphones",
+        desc: "Stylish over-ear headphones with RGB lighting (4.2★)",
+        price: "₹1,899",
+        category: "Tech",
+        url: "https://amzn.to/4hWJoHF"
       },
       {
         id: "05",
-        title: "Portable Lint Remover / Mini Vacuum",
-        desc: "Quick desk & keyboard dust cleaner, USB rechargeable",
-        price: "Under ₹449",
-        category: "Home",
-        url: "https://amzn.to/YOUR_LINK_05"
+        title: "Allen Solly Men's Cotton Casual Shirt",
+        desc: "Comfortable everyday casual shirt (3.7★, 18,800+ reviews)",
+        price: "₹1,099",
+        category: "Fashion",
+        url: "https://amzn.to/4Df5JZy"
       }
     ];
 
@@ -237,3 +234,4 @@
   </script>
 </body>
 </html>
+
