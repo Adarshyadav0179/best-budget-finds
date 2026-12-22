@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Best Budget Finds | Curated Deals</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-dark: #0284c7;
+      --border: #334155;
+      --badge: #22c55e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; padding: 20px 16px 48px; }
+    .container { max-width: 680px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 20px; }
+    header h1 { font-size: 1.65rem; font-weight: 700; margin-bottom: 6px; }
+    header p { color: var(--muted); font-size: 0.92rem; }
+    .disclosure {
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.78rem;
+      padding: 8px 12px;
+      border-radius: 10px;
+      text-align: center;
+      margin: 14px 0 18px;
+    }
+    .tg-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background: #229ed9;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 12px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      transition: opacity 0.2s;
+    }
+    .tg-btn:hover { opacity: 0.9; }
+    .search-box {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+      outline: none;
+    }
+    .search-box:focus { border-color: var(--accent); }
+    .filters { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 14px; }
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .filter-btn.active { background: var(--accent); color: #0f172a; border-color: var(--accent); font-weight: 600; }
+    .grid { display: flex; flex-direction: column; gap: 12px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .card-info { flex: 1; }
+    .top-row { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .num {
+      background: var(--accent);
+      color: #0f172a;
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .cat { color: var(--muted); font-size: 0.75rem; }
+    .title { font-size: 1rem; font-weight: 600; margin-bottom: 3px; }
+    .desc { color: var(--muted); font-size: 0.82rem; margin-bottom: 4px; }
+    .price { color: var(--badge); font-size: 0.85rem; font-weight: 600; }
+    .buy-btn {
+      background: #f59e0b;
+      color: #0f172a;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 10px 14px;
+      border-radius: 10px;
+      white-space: nowrap;
+    }
+    .buy-btn:hover { background: #fbbf24; }
+    .empty { text-align: center; color: var(--muted); padding: 28px 0; font-size: 0.92rem; }
+    footer { text-align: center; color: var(--muted); font-size: 0.76rem; margin-top: 28px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Top Budget Finds</h1>
+      <p>Type product number (e.g. #01) from our Shorts & Pins</p>
+    </header>
+
+    <div class="disclosure">
+      Disclosure: As an Amazon Associate, I earn from qualifying purchases at no extra cost to you.
+    </div>
+
+    <!-- Replace with your real Telegram channel link -->
+    <a href="https://t.me/YOUR_CHANNEL_NAME" target="_blank" rel="noopener noreferrer" class="tg-btn">
+      Join Daily Deals on Telegram
+    </a>
+
+    <input type="text" id="searchInput" class="search-box" placeholder="Search by #number or product name..." />
+
+    <div class="filters" id="filters">
+      <button class="filter-btn active" data-cat="All">All</button>
+      <button class="filter-btn" data-cat="Tech">Tech</button>
+      <button class="filter-btn" data-cat="Desk Gear">Desk Gear</button>
+      <button class="filter-btn" data-cat="Watches">Watches</button>
+      <button class="filter-btn" data-cat="Home">Home</button>
+    </div>
+
+    <div class="grid" id="productList"></div>
+
+    <footer>
+      Prices & availability may change on Amazon. Always check before ordering.
+    </footer>
+  </div>
+
+  <script>
+    // Yahan apne real Amazon Associates links add karo
+    const PRODUCTS = [
+      {
+        id: "01",
+        title: "Rechargeable LED Study Desk Lamp",
+        desc: "3 brightness modes, eye-care light for hostel/study desk",
+        price: "Under ₹599",
+        category: "Desk Gear",
+        url: "https://amzn.to/YOUR_LINK_01"
+      },
+      {
+        id: "02",
+        title: "Foldable Aluminum Laptop Stand",
+        desc: "Lightweight, sturdy, reduces neck pain during coding",
+        price: "Under ₹499",
+        category: "Desk Gear",
+        url: "https://amzn.to/YOUR_LINK_02"
+      },
+      {
+        id: "03",
+        title: "Braided 65W Fast Charging Cable",
+        desc: "Durable USB-C cable for phone & power bank",
+        price: "Under ₹299",
+        category: "Tech",
+        url: "https://amzn.to/YOUR_LINK_03"
+      },
+      {
+        id: "04",
+        title: "Minimal Analog Watch (Water Resistant)",
+        desc: "Clean daily wear look for college & casual outfits",
+        price: "Under ₹999",
+        category: "Watches",
+        url: "https://amzn.to/YOUR_LINK_04"
+      },
+      {
+        id: "05",
+        title: "Portable Lint Remover / Mini Vacuum",
+        desc: "Quick desk & keyboard dust cleaner, USB rechargeable",
+        price: "Under ₹449",
+        category: "Home",
+        url: "https://amzn.to/YOUR_LINK_05"
+      }
+    ];
+
+    let activeCategory = "All";
+    const listEl = document.getElementById("productList");
+    const searchEl = document.getElementById("searchInput");
+
+    function render() {
+      const q = searchEl.value.trim().toLowerCase().replace("#", "");
+      const filtered = PRODUCTS.filter(p => {
+        const matchCat = activeCategory === "All" || p.category === activeCategory;
+        const matchQuery = !q ||
+          p.id.toLowerCase().includes(q) ||
+          p.title.toLowerCase().includes(q) ||
+          p.desc.toLowerCase().includes(q);
+        return matchCat && matchQuery;
+      });
+
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="empty">No matching product found. Try another number or keyword.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(p => `
+        <div class="card">
+          <div class="card-info">
+            <div class="top-row">
+              <span class="num">#${p.id}</span>
+              <span class="cat">${p.category}</span>
+            </div>
+            <div class="title">${p.title}</div>
+            <div class="desc">${p.desc}</div>
+            <div class="price">${p.price}</div>
+          </div>
+          <a href="${p.url}" target="_blank" rel="nofollow sponsored noopener noreferrer" class="buy-btn">Check Price</a>
+        </div>
+      `).join("");
+    }
+
+    searchEl.addEventListener("input", render);
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCategory = btn.dataset.cat;
+        render();
+      });
+    });
+
+    render();
+  </script>
+</body>
+</html>
